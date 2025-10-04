@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mentor Signup – Mentor Connect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script>
+      function handleMentorSignup(event) {
+        event.preventDefault();
+        window.location.href = 'mentor_verification.html';
+      }
+    </script>
+</head>
+<body class="form-body">
+    <div class="form-container">
+        <h2 style="text-align:center; color:#1e3a8a; margin-bottom: 18px;"><i class="fas fa-chalkboard-teacher"></i> Mentor Sign Up</h2>
+        <form onsubmit="handleMentorSignup(event)">
+            <label for="mentorName">Name</label>
+            <input id="mentorName" name="name" type="text" required>
+            <label for="mentorEmail">Email</label>
+            <input id="mentorEmail" name="email" type="email" required>
+            <label for="mentorPhone">Phone</label>
+            <input id="mentorPhone" name="phone" type="tel" required>
+            <label for="mentorQualification">Qualification</label>
+            <input id="mentorQualification" name="qualification" type="text" required>
+            <label for="mentorExperience">Experience</label>
+            <input id="mentorExperience" name="experience" type="text" required>
+            <label for="mentorPassword">Password</label>
+            <input id="mentorPassword" name="password" type="password" required>
+            <button type="submit" class="btn-primary"><i class="fas fa-chalkboard-teacher"></i> Proceed for Verification</button>
+        </form>
+    </div>
+</body>
+</html>

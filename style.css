@@ -1,0 +1,300 @@
+/* General */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+body {
+    color: #222;
+    background: #f4f6fb;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+
+    background: hsl(223, 45%, 24%);
+    color: white;
+}
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    transition: color 0.2s;
+}
+.navbar a:hover, .navbar a:focus {
+    color: #a5b4fc;
+}
+.navbar .btn {
+    background: #3b82f6;
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+.navbar .btn:hover, .navbar .btn:focus {
+    background: #2563eb;
+}
+
+/* Hero */
+.hero {
+  height: 90vh;
+  background: url("Gemini_Generated_Image_tmhxmotmhxmotmhx.png") no-repeat center/cover;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+.hero .overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+/* Mentors */
+.mentors {
+    padding: 50px 10px;
+    text-align: center;
+}
+.mentor-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 20px;
+}
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(34,50,90,0.09);
+    width: 220px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover, .card:focus-within {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 8px 28px rgba(59,130,246,0.13);
+}
+.card img {
+    width: 100%;
+    border-radius: 50%;
+    margin-bottom: 12px;
+}
+
+/* Forms */
+.form-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+.form-container {
+  background: white;
+  padding: 36px 30px 30px 30px;
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(59,130,246,0.10);
+  width: 370px;
+  max-width: 98vw;
+  position: relative;
+  overflow: hidden;
+}
+.form-container::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 160px; height: 160px;
+  background: linear-gradient(135deg, #3b82f6 60%, #a5b4fc 100%);
+  border-radius: 50%;
+  opacity: 0.13;
+  z-index: 0;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+    position: relative;
+}
+label {
+    margin-top: 12px;
+    margin-bottom: 2px;
+    font-weight: 600;
+    color: #1e3a8a;
+}
+input {
+    padding: 10px;
+    border-radius: 7px;
+    border: 1.5px solid #c7d2fe;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    transition: border 0.2s, box-shadow 0.2s;
+    background: #f1f5f9;
+}
+input:focus {
+    border: 2px solid #3b82f6;
+    outline: none;
+    box-shadow: 0 2px 8px rgba(59,130,246,0.10);
+    background: #fff;
+}
+.toggle-btns {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+.toggle-btns button {
+    background: #e0e7ff;
+    color: #1e3a8a;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(59,130,246,0.07);
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.toggle-btns button:hover, .toggle-btns button.active {
+    background: #3b82f6;
+    color: white;
+    transform: translateY(-2px) scale(1.04);
+}
+.toggle-btns .icon {
+    font-size: 1.3em;
+    display: inline-block;
+}
+
+/* Buttons */
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.15rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(59,130,246,0.13);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+  margin-top: 18px;
+  display: inline-block;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background: #1e3a8a;
+  box-shadow: 0 4px 16px rgba(59,130,246,0.18);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        padding: 10px 15px;
+    }
+    .mentors {
+        padding: 30px 2px;
+    }
+    .mentor-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+    .form-container {
+        width: 98vw;
+        padding: 15px;
+    }
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Add icon font (Font Awesome) */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css');
+
+.hero {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('360_F_305410581_v3fKinbjoV50cEkMWPtirixJcAWoKe46.jpg') no-repeat center center/cover;
+  filter: blur(8px) brightness(0.6); /* Strong blur + dark tone */
+  transform: scale(1.1); /* prevents edges from showing blur cutoff */
+  z-index: 0;
+}
+
+.hero .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.35); /* soft black overlay */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4); /* Glow for readability */
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  margin-bottom: 28px;
+  color: #e2e8f0;
+}
+
+.hero-content .btn-primary {
+  font-size: 1.2rem;
+  padding: 14px 34px;
+  border-radius: 12px;
+  font-weight: bold;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s;
+  box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+}
+
+.hero-content .btn-primary:hover {
+  background: #1e40af;
+}

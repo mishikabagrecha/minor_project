@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mentor Connect</title>
+  <style>
+    :root {
+      --primary: #0F172A;
+      --accent: #E11D48;
+      --highlight: #22D3EE;
+      --background: #F9FAFB;
+      --text: #1E293B;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--background);
+      color:var(--text);
+      overflow-x:hidden;
+      min-height:100vh;
+    }
+
+    /* Navbar */
+    .navbar{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:18px 48px;background:var(--primary);backdrop-filter:blur(8px);
+      color:#fff;position:fixed;width:100%;z-index:1000;box-shadow:0 2px 16px rgba(15,23,42,0.08);
+      border-bottom:1.5px solid #e5e7eb;
+    }
+    .navbar a{color:var(--highlight);text-decoration:none;margin:0 18px;transition:color .2s;font-weight:500;letter-spacing:0.5px;}
+    .navbar a:hover{color:var(--accent);}
+    .navbar .btn{
+      background:var(--accent);
+      padding:9px 22px;border-radius:8px;font-weight:600;
+      box-shadow:0 2px 8px rgba(225,29,72,0.13);
+      transition:.2s;
+      color:#fff;
+      border:none;
+    }
+    .navbar .btn:hover{background:var(--highlight);color:var(--primary);}
+
+    /* Hero */
+    .hero{
+      height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+      background:var(--background);
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";position:absolute;top:0;left:0;right:0;bottom:0;
+      background:url("360_F_305410581_v3fKinbjoV50cEkMWPtirixJcAWoKe46.jpg") no-repeat center/cover;
+      filter:blur(8px) brightness(.93);
+      z-index:0;
+    }
+    .hero .overlay{
+      position:absolute;top:0;left:0;right:0;bottom:0;
+      background:var(--primary);
+      opacity:0.82;
+      z-index:1;
+    }
+    .hero .glass{
+      position:relative;
+      background:rgba(255,255,255,0.10);
+      border-radius:28px;
+      box-shadow:0 8px 32px rgba(15,23,42,0.08);
+      backdrop-filter:blur(6px);
+      padding:44px 32px 36px 32px;
+      max-width:540px;
+      margin:auto;
+      z-index:2;
+      border:1.5px solid #e5e7eb;
+    }
+    .hero-content h1{
+      font-size:2.5rem;font-weight:800;margin-bottom:18px;
+      color:#fff;
+      letter-spacing:1.2px;
+      text-shadow:0 2px 12px rgba(15,23,42,0.13);
+    }
+    .hero-content p{font-size:1.13rem;margin-bottom:28px;color:#F9FAFB;text-shadow:0 1px 8px rgba(15,23,42,0.10);}
+    .btn-primary{
+      display:inline-block;background:var(--accent);
+      color:#fff;padding:14px 34px;
+      border-radius:12px;font-weight:700;text-decoration:none;transition:.3s;
+      box-shadow:0 4px 16px rgba(225,29,72,.13);
+      font-size:1.08rem;
+      border:none;
+    }
+    .btn-primary:hover{background:var(--highlight);color:var(--primary);}
+
+    /* Animated Polygon */
+    .polygon{
+      width:110px;height:110px;margin:0 auto 28px auto;
+      background:linear-gradient(135deg,var(--accent) 0%,var(--highlight) 100%);
+      clip-path:polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%);
+      animation:float 4s ease-in-out infinite,rotate 18s linear infinite;
+      box-shadow:0 8px 32px rgba(225,29,72,0.10);
+      opacity:0.92;
+    }
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+    @keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+    /* Features */
+    .features{padding:90px 40px 60px 40px;text-align:center;background:var(--background);}
+    .features h2{font-size:2.1rem;margin-bottom:40px;color:var(--primary);font-weight:800;letter-spacing:1px;}
+    .features-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:32px;max-width:1100px;margin:0 auto;
+    }
+    .feature-card{
+      background:rgba(34,211,238,0.07);padding:28px 20px;border-radius:18px;transition:transform .3s,box-shadow .3s;
+      box-shadow:0 4px 18px rgba(34,211,238,0.06);
+      border:1.5px solid #e0e7ef;
+      color:var(--primary);
+      font-weight:500;
+    }
+    .feature-card:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 8px 32px rgba(225,29,72,0.10);}
+    .feature-card h3{color:var(--accent);margin-bottom:10px;font-size:1.13rem;}
+
+    /* Mentors */
+    .mentors{padding:80px 20px 60px 20px;text-align:center;}
+    .mentors h2{font-size:2rem;margin-bottom:32px;color:var(--primary);font-weight:800;}
+    .mentor-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;}
+    .card{
+      background:rgba(34,211,238,0.04);padding:24px 16px;border-radius:16px;
+      box-shadow:0 4px 18px rgba(34,211,238,0.06);width:210px;transition:.2s;
+      border:1.5px solid #e0e7ef;
+      color:var(--text);
+      position:relative;
+      overflow:hidden;
+    }
+    .card:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 8px 32px rgba(225,29,72,0.10);}
+    .card img{width:86px;height:86px;border-radius:50%;margin-bottom:12px;border:3px solid var(--accent);box-shadow:0 2px 8px rgba(34,211,238,0.10);}
+    .card h3{color:var(--primary);margin-bottom:4px;}
+    .card p{color:var(--accent);}
+
+    /* Footer */
+    footer{background:var(--background);color:var(--primary);padding:44px 0 28px 0;text-align:center;margin-top:40px;font-size:1.05rem;letter-spacing:0.5px;border-top:1.5px solid #e5e7eb;}
+    footer p{margin:0;}
+
+    @media(max-width:700px){
+      .navbar{flex-direction:column;padding:10px 0;}
+      .hero-content h1{font-size:1.3rem;}
+      .features{padding:50px 10px;}
+      .features-grid{gap:16px;}
+      .mentors{padding:40px 5px;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo" style="font-size:2rem;font-weight:900;letter-spacing:2px;color:var(--highlight);">MENTOR CONNECT</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#features">Features</a>
+      <a href="#mentors">Mentors</a>
+      <a href="login.html" class="btn">Login</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="glass hero-content">
+      <div class="polygon"></div>
+      <h1>Connecting Students with Mentors</h1>
+      <p>A platform that empowers <b>all learners — including illiterate & visually impaired</b> — with equal access to guidance and career growth.</p>
+      <a href="signup.html" class="btn-primary">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="features">
+    <h2>Why Choose Mentor Connect?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Inclusive Learning</h3>
+        <p>Support for normal, illiterate & visually impaired students with accessibility features.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Expert Mentors</h3>
+        <p>Guidance from industry professionals, educators, and innovators.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Voice-First AI</h3>
+        <p>Navigation, tests & booking with simple voice commands in multiple languages.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mentors -->
+  <section id="mentors" class="mentors">
+    <h2>Featured Mentors</h2>
+    <div class="mentor-cards">
+      <div class="card">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+        <h3>Eleanor R.</h3><p>AI/ML Specialist</p>
+      </div>
+      <div class="card">
+        <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="">
+        <h3>David K.</h3><p>Growth Strategist</p>
+      </div>
+      <div class="card">
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="">
+        <h3>Ben C.</h3><p>Tech Lead</p>
+      </div>
+      <div class="card">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="">
+        <h3>Anya L.</h3><p>Business Coach</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Mentor Connect. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mentor Document Verification – Mentor Connect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body class="form-body">
+    <div class="form-container">
+        <h2 style="text-align:center; color:#1e3a8a; margin-bottom: 18px;"><i class="fas fa-id-card"></i> Mentor Document Verification</h2>
+        <form>
+            <label for="qualificationDoc">Highest Qualification Certificate (Degree / Diploma)</label>
+            <input id="qualificationDoc" name="qualification_doc" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+
+            <label for="govtId">Government-issued ID (Aadhar / Passport / Driver’s License / PAN, etc.)</label>
+            <input id="govtId" name="govt_id" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+
+            <label for="photo">Recent Passport-size Photo</label>
+            <input id="photo" name="photo" type="file" accept=".jpg,.jpeg,.png" required>
+
+            <label for="expertise">Areas of Expertise <span style="font-weight:400; color:#64748b;">(e.g., AI/ML, Web Development, Business Strategy, etc.)</span></label>
+            <input id="expertise" name="expertise" type="text" placeholder="e.g., AI/ML, Web Development" required>
+
+            <label for="portfolio">Portfolio / GitHub / Published Work <span style="font-weight:400; color:#64748b;">(if available)</span></label>
+            <input id="portfolio" name="portfolio" type="url" placeholder="https://github.com/username">
+
+            <label for="reference">Recommendation Letter / Reference Contact <span style="font-weight:400; color:#64748b;">(optional)</span></label>
+            <input id="reference" name="reference" type="text" placeholder="Reference name, email or phone">
+
+            <div style="margin: 18px 0 8px 0; text-align:left;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.98em;">
+                    <input type="checkbox" required>
+                    I confirm that the information provided is true and documents are genuine.
+                </label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.98em; margin-top:8px;">
+                    <input type="checkbox" required>
+                    I consent to Mentor Connect verifying my details for authenticity.
+                </label>
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top:10px;"><i class="fas fa-paper-plane"></i> Submit for Review</button>
+        </form>
+        <p style="margin-top:18px; color:#64748b; text-align:center; font-size:0.98em;">Your documents will be reviewed by our team. You will be notified once your verification is complete.</p>
+    </div>
+</body>
+</html>
